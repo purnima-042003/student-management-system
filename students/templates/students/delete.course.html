@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Course</title>
+</head>
+<body>
+
+    <h2>Delete Course</h2>
+
+    <p>Are you sure you want to delete
+       {{ course.course_name }}?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Yes, Delete</button>
+    </form>
+
+    <a href="{% url 'view_courses' %}">Cancel</a>
+
+</body>
+</html>

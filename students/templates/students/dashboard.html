@@ -1,0 +1,86 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+
+
+<div class="sidebar">
+    <h2>SMS</h2>
+    <p>Student Management</p>
+
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+
+    <a href="{% url 'add_student' %}">Add Student</a>
+
+    <a href="/admin/students/student/">Students</a>
+
+    <a href="/admin/students/course/">Courses</a>
+
+    <a href="/admin/">Admin Panel</a>
+
+    <a href="{% url 'view_courses' %}">Manage Courses</a>
+    <a href="{% url 'add_course' %}">Add Course</a>
+</div>
+
+<div class="main-content">
+
+    <header>
+        <h1>Dashboard</h1>
+        <p>Welcome to Student Management System</p>
+    </header>
+
+    <section class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2>{{ total_students }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Courses</h3>
+            <h2>{{ total_courses }}</h2>
+        </div>
+
+    </section>
+
+    <section class="table-section">
+        <h2>Recent Students</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Course</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in recent_students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>{{ student.phone }}</td>
+                    <td>{{ student.course|default:"Not assigned" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No students registered yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+</body>
+</html>

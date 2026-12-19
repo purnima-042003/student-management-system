@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Courses</title>
+    <link rel="stylesheet"
+          href="{% static 'students/style.css' %}">
+</head>
+<body>
+
+<div class="main-content">
+    <h1>Course Management</h1>
+
+    <a href="{% url 'add_course' %}"
+       class="submit-btn">Add New Course</a>
+
+    <div class="table-section">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Course Name</th>
+                    <th>Duration</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for course in courses %}
+                <tr>
+                    <td>{{ course.id }}</td>
+                    <td>{{ course.course_name }}</td>
+                    <td>{{ course.duration }}</td>
+                    <td>{{ course.description }}</td>
+                    <td>
+                        <a href="{% url 'edit_course' course.id %}">
+                            Edit
+                        </a>
+                        |
+                        <a href="{% url 'delete_course' course.id %}">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">No courses available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

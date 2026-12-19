@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Course</title>
+    <link rel="stylesheet"
+          href="{% static 'students/style.css' %}">
+</head>
+<body>
+
+<div class="main-content">
+    <h1>Add New Course</h1>
+
+    <div class="form-section">
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">
+                Add Course
+            </button>
+
+            <a href="{% url 'view_courses' %}"
+               class="cancel-btn">Cancel</a>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
